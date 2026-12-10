@@ -2,30 +2,31 @@ import imageio
 import matplotlib.pyplot as plt
 import os
 
+import data_handle as dh
+
 def display_traing_images(N):
-    path = r'C:\Users\waths\Downloads\Fundus_to_Binary'
-    fundus_images_path = os.path.join(
-        path, 'DATABASE', 'Database_For_Practical_Part',
-        'For Designing', 'Fundus images for Designing'
-    )
+    try:
+        if isinstance(N, bool) or not isinstance(N, int):
+            raise TypeError("N should be an integer")
 
-    ground_truth_path = os.path.join(
-        path, 'DATABASE', 'Database_For_Practical_Part',
-        'For Designing', 'Ground Truths For Designing'
-    )
+        fundus_images_path,ground_truth_path = dh.get_train_dataset_paths()
+        fundus_img_list,ground_truth_list = dh.get_img_lists(fundus_images_path,ground_truth_path)
+        
+        if not 0<= N <= len(fundus_img_list)-1:
+            raise ValueError("N should be between 0 and 99")
+    
+        img = imageio.imread(fundus_img_list[N])  #read the fundus image
+        mask = imageio.imread(ground_truth_list[N])  #read the corresponding ground truth image
 
-    fundus_img_org = os.listdir(fundus_images_path)  #get the names of all files and folders inside your fundus image directory
+        fig,arr = plt.subplots(1,2,figsize=(14,10))
+        arr[0].imshow(img)
+        arr[0].set_title('Fundus Image',fontsize=20)
+        arr[1].imshow(mask)
+        arr[1].set_title('Ground Truth Image',fontsize=20)
+        plt.show()
 
-    fundus_img_list = [os.path.join(fundus_images_path, i) for i in fundus_img_org ]
-    ground_truth_list = [os.path.join(ground_truth_path,i) for i in fundus_img_org]
+    except IndexError as e:
+        print(f"IndexError: {e}. Please ensure N is within the valid range of available images.")
 
-    # N=5
-    img = imageio.imread(fundus_img_list[N])  #read the fundus image
-    mask = imageio.imread(ground_truth_list[N])  #read the corresponding ground truth image
-
-    fig,arr = plt.subplots(1,2,figsize=(14,10))
-    arr[0].imshow(img)
-    arr[0].set_title('Fundus Image',fontsize=20)
-    arr[1].imshow(mask)
-    arr[1].set_title('Ground Truth Image',fontsize=20)
-    plt.show()
+    except Exception as e:
+        print(f"An error occurred: {e}")
