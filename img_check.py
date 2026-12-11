@@ -9,8 +9,7 @@ def display_traing_images(N):
         if isinstance(N, bool) or not isinstance(N, int):
             raise TypeError("N should be an integer")
 
-        fundus_images_path,ground_truth_path = dh.get_train_dataset_paths()
-        fundus_img_list,ground_truth_list = dh.get_img_lists(fundus_images_path,ground_truth_path)
+        fundus_img_list,ground_truth_list = dh.get_training_data()
         
         if not 0<= N <= len(fundus_img_list)-1:
             raise ValueError("N should be between 0 and 99")

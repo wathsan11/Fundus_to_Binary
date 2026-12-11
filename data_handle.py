@@ -21,3 +21,9 @@ def get_img_lists (fundus_images_path, ground_truth_path):
     ground_truth_list = [os.path.join(ground_truth_path,i) for i in fundus_img_org]
 
     return fundus_img_list, ground_truth_list
+
+def get_training_data():
+    fundus_images_path, ground_truth_path = get_train_dataset_paths()
+    fundus_img_list, ground_truth_list = get_img_lists(fundus_images_path, ground_truth_path)
+
+    return fundus_img_list, ground_truth_list
