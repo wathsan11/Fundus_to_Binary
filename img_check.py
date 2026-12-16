@@ -1,6 +1,7 @@
 import imageio
 import matplotlib.pyplot as plt
 import os
+from pathlib import Path
 
 import data_handle as dh
 
@@ -29,3 +30,14 @@ def display_traing_images(N):
 
     except Exception as e:
         print(f"An error occurred: {e}")
+
+
+def get_image_shape(img_path):
+    try:
+        path = Path(img_path)
+        img = imageio.imread(path)
+        return img.shape
+    
+    except Exception as e:
+        print(f"An error occurred while getting the image shape: {e}")
+        return None
