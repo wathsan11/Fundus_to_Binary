@@ -1,6 +1,11 @@
+import importlib
+
 import data_handle as dh
 import preprocess as pp
 import tensorflow as tf
+
+importlib.reload(pp)
+importlib.reload(dh)
 
 
 #Get the file paths of training fundus images and their corresponding ground-truth masks
@@ -27,4 +32,21 @@ train_dataset = tf.data.Dataset.from_tensor_slices((fundus_img_train_filenames, 
 train_img_ds = train_dataset.map(pp.process_path)
 
 #Apply preprocessing to every image-mask pair.
-preprocessed_train_img_ds = train_img_ds.map(pp.preprocess)
+processed_train_img_ds = train_img_ds.map(pp.preprocess)
+
+###validation dataset
+
+fundus_img_list_val,ground_truth_list_val = dh.get_validation_data()
+
+fundus_img_list_val_ds = tf.data.Dataset.list_files(fundus_img_list_val, shuffle=False)
+ground_truth_list_val_ds = tf.data.Dataset.list_files(ground_truth_list_val, shuffle=False)
+
+fundus_img_val_filenames = tf.constant(fundus_img_list_val)
+ground_truth_val_filenames = tf.constant(ground_truth_list_val)
+
+val_dataset = tf.data.Dataset.from_tensor_slices((fundus_img_val_filenames, ground_truth_val_filenames))
+
+val_img_ds = val_dataset.map(pp.process_path)
+processed_val_img_ds = val_img_ds.map(pp.preprocess)
+
+

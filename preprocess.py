@@ -12,8 +12,8 @@ def process_path(fundus_img_path,ground_truth_path):
     return img, mask
 
 def preprocess(image, mask):
-    input_image = tf.image.resize(image,(96,128),method="nearest")  #resize the fundus image to 96x128
-    input_mask = tf.image.resize(mask,(96,128),method="nearest")  #resize the ground truth to 96x128
+    input_image = tf.image.resize(image,(256,256),method="nearest")  #resize the fundus image to 96x128
+    input_mask = tf.image.resize(mask,(256,256),method="nearest")  #resize the ground truth to 96x128
     return input_image, input_mask
 
 

@@ -2,6 +2,7 @@ import imageio
 import matplotlib.pyplot as plt
 import os
 from pathlib import Path
+import tensorflow as tf
 
 import data_handle as dh
 
@@ -41,3 +42,33 @@ def get_image_shape(img_path):
     except Exception as e:
         print(f"An error occurred while getting the image shape: {e}")
         return None
+
+
+def display(display_list):
+    plt.figure(figsize=(15, 15))
+
+    title = ['Fundus Image', 'Ground Truth Image','Predicted Mask Image']
+
+    for i in range(len(display_list)):
+
+        plt.subplot(1,len(display_list),i+1)
+        plt.title(title[i])
+
+        img = display_list[i]
+        
+        if len(img.shape) == 3 and img.shape[-1]== 1:
+            plt.imshow(tf.squeeze(img), cmap='gray')
+        elif len(img.shape)==2:
+            plt.imshow(img, cmap='gray')
+        else:
+            plt.imshow(img)
+
+        plt.axis('off')
+
+    plt.show()
+
+
+
+
+
+   
