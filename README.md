@@ -4,6 +4,14 @@ Automated retinal blood-vessel segmentation from fundus images using a Keras U-N
 
 This project preprocesses retinal fundus photographs and converts the trained model's probability output into binary vessel masks. It includes a Jupyter notebook workflow, reusable Python modules, and TensorFlow Keras checkpoints saved at 25-epoch intervals.
 
+## Project Overview
+
+The goal of this project is to identify retinal blood vessels in a fundus photograph and produce a binary segmentation mask. The fundus image is used as the model input, while the ground-truth image shows the vessel map that the U-Net learns to reproduce.
+
+![Fundus image and corresponding ground-truth vessel mask](assets/fundus-ground-truth-example.png)
+
+Once trained, the model takes a new retinal image and predicts vessel locations. This can support retinal-image analysis and medical imaging research, but it is not a clinical diagnosis system.
+
 ## Features
 
 - U-Net segmentation architecture with encoder, bottleneck, decoder, and skip connections
@@ -188,6 +196,12 @@ GPU support can vary by TensorFlow and CUDA/cuDNN versions. CPU execution is suf
 The 150-epoch training run showed rapidly increasing accuracy in the first 40 epochs, followed by gradual improvement and stable validation performance.
 
 ![Training and validation accuracy](assets/training-validation-accuracy.png)
+
+## Prediction Example
+
+The trained model generates a binary vessel mask that closely follows the major and minor retinal vessels in the ground-truth mask.
+
+![Fundus image, ground truth, and predicted vessel mask](assets/fundus-prediction-example.png)
 
 ## License
 
