@@ -35,7 +35,7 @@ Fundus_to_Binary/
 |-- custom_callback.py        # 25-epoch checkpoint callback
 |-- predictions.py            # Mask generation and visualization
 |-- img_check.py              # Dataset and prediction display helpers
-|-- fundus_unet_200.keras     # Final 200-epoch model
+|-- fundus_unet_200.keras     
 |-- unet_checkpoint_epoch_*.keras
 |-- requirements.txt          # Recorded Python environment dependencies
 |-- DATABASE/
@@ -47,6 +47,10 @@ Fundus_to_Binary/
 ## Model
 
 The default U-Net accepts RGB tensors with shape `(256, 256, 3)`.
+
+### U-Net Architecture
+
+![U-Net architecture](assets/unet-architecture.png)
 
 - Encoder filter widths: 32, 64, 128, 256
 - Bottleneck filter width: 512
@@ -197,9 +201,17 @@ The 150-epoch training run showed rapidly increasing accuracy in the first 40 ep
 
 ![Training and validation accuracy](assets/training-validation-accuracy.png)
 
+### Model Selection Based on Training and Validation Accuracy
+
+The graph shows training and validation accuracy over 150 epochs. Both increase rapidly at first, indicating that the model is learning segmentation patterns from the training data.
+
+After approximately 50 epochs, validation accuracy plateaus at around 97.8%, while training accuracy continues to rise. This growing gap suggests that additional training does not improve validation accuracy and may increase overfitting.
+
+Checkpoints were saved every 25 epochs. The epoch-50 checkpoint was selected for further evaluation because it offers a strong validation accuracy while keeping the gap between training and validation accuracy relatively small. It was loaded and used to generate predictions on the validation dataset, which contains images not used for training.
+
 ## Prediction Example
 
-The trained model generates a binary vessel mask that closely follows the major and minor retinal vessels in the ground-truth mask.
+The prediction below was generated using the selected epoch-50 checkpoint. It shows the fundus image, its ground-truth vessel mask, and the model's predicted binary mask.
 
 ![Fundus image, ground truth, and predicted vessel mask](assets/fundus-prediction-example.png)
 
